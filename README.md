@@ -9,6 +9,7 @@ Run it locally with `python3 -m http.server 8000`, then open http://localhost:80
 - **Logo:** replace `images/logo.svg`.
 - **Photos:** replace the files in `images/`. Each slide has a 2400px and a 1200px wide version, such as `01-2400.jpg` and `01-1200.jpg`.
 - **Timing and number of slides:** set at the top of `slideshow.js`.
+- **Styles and script:** after changing `styles.css` or `slideshow.js`, raise the `?v=` number in `index.html` so returning visitors get the new version.
 - **Menu:** the links are placeholders until their pages exist.
 
 ## Photo credits
