@@ -1,0 +1,75 @@
+:root {
+  --edge: clamp(20px, 3.8vw, 76px);
+  --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans: "Jost", Futura, "Century Gothic", sans-serif;
+  --fade: 1800ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #2a2119; }
+body { color: #fff; font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+
+.slides { position: fixed; inset: 0; }
+.slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity var(--fade) ease-in-out;
+}
+.slide.is-active { opacity: 1; }
+/* Shading that keeps the white type readable over any photo */
+.slides::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(rgb(30 24 18 / .72), rgb(30 24 18 / .42) 130px, transparent 300px),
+    linear-gradient(to top, rgb(30 24 18 / .55), transparent 130px);
+}
+
+.header { position: relative; z-index: 2; }
+.brand {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif); font-weight: 500; text-align: center;
+  text-transform: uppercase; white-space: nowrap; line-height: 1;
+}
+.brand a { display: block; }
+.brand-name { display: block; font-size: clamp(17px, 1.6vw, 34px); letter-spacing: .95em; margin-right: -.95em; word-spacing: .2em; }
+.brand-name b { font-weight: 500; font-size: 1.4em; }
+.brand-sub { display: block; margin-top: 16px; font-size: clamp(12px, .8vw, 16px); letter-spacing: 1.3em; margin-right: -1.3em; }
+
+.nav { display: flex; justify-content: space-between; padding: 66px var(--edge) 0; }
+.nav ul { display: flex; gap: clamp(22px, 3.2vw, 64px); }
+.nav a, .footer { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.nav a, .footer a, .footer button { transition: opacity .25s; }
+.nav a:hover, .footer a:hover, .footer button:hover { opacity: .65; }
+.menu-button { display: none; }
+
+.footer {
+  position: fixed; z-index: 2; inset: auto 0 0; padding: 0 26px 26px;
+  display: flex; justify-content: space-between; font-size: 12px;
+}
+.footer button { letter-spacing: inherit; text-transform: inherit; }
+
+@media (max-width: 1180px) {
+  .brand { top: 30px; left: var(--edge); transform: none; text-align: left; z-index: 2; }
+  .brand-name { letter-spacing: .4em; }
+  .brand-sub { letter-spacing: .7em; margin-top: 10px; }
+  .menu-button {
+    display: grid; gap: 8px; place-content: center; width: 44px; height: 44px;
+    position: absolute; top: 28px; right: calc(var(--edge) - 8px); z-index: 2;
+  }
+  .menu-button span { width: 28px; height: 1px; background: #fff; transition: transform .3s; }
+  .menu-button[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+  .nav {
+    position: fixed; inset: 0; flex-direction: column; justify-content: center; gap: 30px;
+    padding: 110px var(--edge) 70px; overflow-y: auto; background: rgb(30 24 18 / .93);
+    visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+  }
+  .nav.is-open { visibility: visible; opacity: 1; }
+  .nav ul { flex-direction: column; gap: 30px; }
+  .nav a { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
