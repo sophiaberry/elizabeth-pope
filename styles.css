@@ -2,12 +2,17 @@
   font-family: "Elgoc"; src: url("fonts/Elgoc-Light.ttf") format("truetype");
   font-weight: 300; font-display: swap;
 }
+@font-face {
+  font-family: "HV Constantine"; src: url("fonts/HVConstantine-Regular.ttf") format("truetype");
+  font-weight: 400; font-display: swap;
+}
 :root {
   --ink: #2a2119;
   --stone: #eae4dc;
   --logo: clamp(390px, 32vw, 640px);
   --edge: clamp(20px, 3.8vw, 76px);
   --heading: "Elgoc", Georgia, serif;
+  --body: "HV Constantine", Georgia, serif;
   --sans: "Jost", Futura, "Century Gothic", sans-serif;
   --fade: 1800ms;
 }
@@ -84,7 +89,7 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .page .brand img { filter: none; }
 .page .footer { position: static; padding: 26px var(--edge); }
 main {
-  background: var(--stone); color: var(--ink); font-size: 18px; line-height: 1.6;
+  background: var(--stone); color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.55;
   padding: clamp(48px, 7vw, 120px) var(--edge); min-height: 65vh;
 }
 main img { display: block; width: 100%; height: auto; }
@@ -93,7 +98,7 @@ main h2 { font-size: clamp(26px, 2.3vw, 36px); }
 main p { max-width: 34em; }
 main a { text-decoration: underline; text-underline-offset: 3px; }
 main :focus-visible { outline-color: var(--ink); }
-.sample { font-size: 15px; color: #6b5d4f; }
+.sample { font-size: 17px; color: #6b5d4f; }
 .lead { font-family: var(--heading); font-size: clamp(24px, 2.3vw, 36px); line-height: 1.25; }
 .intro { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 80px); }
 

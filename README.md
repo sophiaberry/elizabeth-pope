@@ -15,7 +15,7 @@ Run it locally with `python3 -m http.server 8000`, then open http://localhost:80
 
 ## Fonts
 
-Headings use Elgoc Light by Unidaas, a commercial font used under a web license. It is not free to reuse. Other text uses Jost from Google Fonts.
+Headings use Elgoc Light by Unidaas and body text uses HV Constantine by Harmonais Visual. Both are commercial fonts used under web licenses and are not free to reuse. The menu and footer use Jost from Google Fonts.
 
 ## Photo credits
 
