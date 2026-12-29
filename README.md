@@ -12,6 +12,10 @@ Run it locally with `python3 -m http.server 8000`, then open http://localhost:80
 - **Styles and script:** after changing `styles.css` or `slideshow.js`, raise the `?v=` number in `index.html` so returning visitors get the new version.
 - **Menu:** the links are placeholders until their pages exist.
 
+## Fonts
+
+Headings use Elgoc Light by Unidaas, a commercial font used under a web license. It is not free to reuse. Other text uses Jost from Google Fonts.
+
 ## Photo credits
 
 Stock photos from Unsplash, used under the [Unsplash License](https://unsplash.com/license).

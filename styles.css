@@ -1,11 +1,17 @@
+@font-face {
+  font-family: "Elgoc"; src: url("fonts/Elgoc-Light.ttf") format("truetype");
+  font-weight: 300; font-display: swap;
+}
 :root {
   --edge: clamp(20px, 3.8vw, 76px);
+  --heading: "Elgoc", Georgia, serif;
   --sans: "Jost", Futura, "Century Gothic", sans-serif;
   --fade: 1800ms;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: #2a2119; }
 body { color: #fff; font-family: var(--sans); }
+h1, h2 { font-family: var(--heading); font-weight: 300; line-height: 1.1; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
