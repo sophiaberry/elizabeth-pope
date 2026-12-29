@@ -56,16 +56,6 @@ pauseButton.addEventListener("click", () => {
 });
 document.addEventListener("visibilitychange", schedule);
 
-const nav = document.getElementById("nav");
-const menuButton = document.getElementById("menu-button");
-function setMenu(open) {
-  nav.classList.toggle("is-open", open);
-  menuButton.setAttribute("aria-expanded", open);
-}
-menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
 updateButton();
 if (document.readyState === "complete") schedule();
 else addEventListener("load", schedule);
