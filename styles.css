@@ -1,6 +1,5 @@
 :root {
   --edge: clamp(20px, 3.8vw, 76px);
-  --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --sans: "Jost", Futura, "Century Gothic", sans-serif;
   --fade: 1800ms;
 }
@@ -29,13 +28,10 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .header { position: relative; z-index: 2; }
 .brand {
   position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
-  font-family: var(--serif); font-weight: 500; text-align: center;
-  text-transform: uppercase; white-space: nowrap; line-height: 1;
+  width: clamp(390px, 32vw, 640px); line-height: 0;
 }
 .brand a { display: block; }
-.brand-name { display: block; font-size: clamp(17px, 1.6vw, 34px); letter-spacing: .95em; margin-right: -.95em; word-spacing: .2em; }
-.brand-name b { font-weight: 500; font-size: 1.4em; }
-.brand-sub { display: block; margin-top: 16px; font-size: clamp(12px, .8vw, 16px); letter-spacing: 1.3em; margin-right: -1.3em; }
+.brand img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 3px rgb(30 24 18 / .6)) drop-shadow(0 0 16px rgb(30 24 18 / .7)); }
 
 .nav { display: flex; justify-content: space-between; padding: 66px var(--edge) 0; }
 .nav ul { display: flex; gap: clamp(22px, 3.2vw, 64px); }
@@ -51,9 +47,7 @@ button { background: none; border: 0; color: inherit; font: inherit; cursor: poi
 .footer button { letter-spacing: inherit; text-transform: inherit; }
 
 @media (max-width: 1180px) {
-  .brand { top: 30px; left: var(--edge); transform: none; text-align: left; z-index: 2; }
-  .brand-name { letter-spacing: .4em; }
-  .brand-sub { letter-spacing: .7em; margin-top: 10px; }
+  .brand { top: 36px; left: var(--edge); transform: none; width: min(400px, calc(100vw - 2 * var(--edge) - 52px)); z-index: 2; }
   .menu-button {
     display: grid; gap: 8px; place-content: center; width: 44px; height: 44px;
     position: absolute; top: 28px; right: calc(var(--edge) - 8px); z-index: 2;

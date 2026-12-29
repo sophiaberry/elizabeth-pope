@@ -6,7 +6,7 @@ Run it locally with `python3 -m http.server 8000`, then open http://localhost:80
 
 ## Editing
 
-- **Name:** edit "Elizabeth Pope" and "New York" in `index.html`.
+- **Logo:** replace `images/logo.svg`.
 - **Photos:** replace the files in `images/`. Each slide has a 2400px and a 1200px wide version, such as `01-2400.jpg` and `01-1200.jpg`.
 - **Timing and number of slides:** set at the top of `slideshow.js`.
 - **Menu:** the links are placeholders until their pages exist.
